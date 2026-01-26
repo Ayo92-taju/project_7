@@ -1,8 +1,11 @@
 def word_counter():
     try: 
-        text = input("Please ender text here: ").split()
-        count = len(text)
-        print(count)
+        text = input("Please enter text here: ")
+        words = text.split()
+        count = len(words)
+        count_noSpace = len(text.replace(" ", ""))
+        print(f"word count: ", count)
+        print(f"Character count: ", count_noSpace)
     except ValueError:
         print("Invalid input")
     except Exception as e:
