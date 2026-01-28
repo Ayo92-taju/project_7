@@ -1,3 +1,6 @@
+import tkinter as tk
+from tkinter import messagebox
+
 def main():
     text = input("Please enter text here: ")
     
@@ -44,18 +47,41 @@ def get_most_frequent_words(word_frequency):
     return modes, mode_freq
 
 def display_results(word_count, unique_word_count, character_count, word_frequency, modes, mode_freq):
-    print(f"word count: {word_count}")
-    print(f"Unique word count: {unique_word_count}")
-    print(f"Character count: {character_count}")
-    print("\nWord Frequency: ")
+    # Create the main window
+    root = tk.Tk()
+    root.title("Text Analysis Results")
+    root.geometry("400x500")
+
+    # Create a scrollable text area
+    text_widget = tk.Text(root, wrap='word', padx=10, pady=10)
+    text_widget.pack(expand=True, fill='both')
+
+    # Build the output string
+    output = f"Word Count: {word_count}\n"
+    output += f"Unique Word Count: {unique_word_count}\n"
+    output += f"Character Count (no spaces): {character_count}\n"
+    output += "-" * 30 + "\n"
+    output += "Word Frequency:\n"
+    
     for word, freq in word_frequency.items():
-        print(f"{word}: {freq}")
+        output += f"  {word}: {freq}\n"
+    
+    output += "-" * 30 + "\n"
     if len(modes) == 1:
-        print(f"Most frequent word: {modes[0]}, appears {mode_freq} times")
+        output += f"Most frequent word: '{modes[0]}' ({mode_freq} times)\n"
     else:
-        print(f"Most frequent words, each appearing {mode_freq} times: ")
-        for word in modes:
-            print(word)
+        output += f"Most frequent words ({mode_freq} times):\n"
+        output += ", ".join(modes)
+
+    # Insert text and disable editing
+    text_widget.insert('1.0', output)
+    text_widget.config(state='disabled')
+
+    # Add a close button
+    close_button = tk.Button(root, text="Close", command=root.destroy)
+    close_button.pack(pady=10)
+
+    root.mainloop()
 
 if __name__ == "__main__":
     main()
